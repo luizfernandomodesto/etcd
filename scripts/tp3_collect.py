@@ -80,7 +80,7 @@ def report():
            "processo.", ""]
     head = ("| semente | verificação | concluídos | aplicados 1× | >1× | não aplic. | confirmadas perdidas | "
             "reenvios cliente | tentativas extra | desconhecidas | dedup. | eleição (s) | recuperação (s) | "
-            "sem atender (s) | lat. mediana (s) | lat. p95 (s) | réplicas convergem |")
+            "sem atender (s) | reintegração (s) | lat. mediana (s) | lat. p95 (s) | réplicas convergem |")
     sep = "|" + "---|" * (head.count("|") - 1)
     for sc in [s for s in ORDER if s in rows] + [s for s in rows if s not in ORDER]:
         out += [f"## {sc} — {DESC.get(sc, '')}", "", head, sep]
@@ -95,7 +95,7 @@ def report():
                     st.get("nao_aplicado", 0), m["confirmadas_perdidas"], m["reenvios_cliente"],
                     m["tentativas_extra_store"], m["tentativas_resultado_desconhecido"], m["deduplicacoes"],
                     fz.get("eleicao_s"), fz.get("recuperacao_app_s"), fz.get("tempo_sem_atender_s"),
-                    m["latencia_cliente_mediana_s"], m["latencia_cliente_p95_s"]]
+                    fz.get("reintegracao_alcance_s"), m["latencia_cliente_mediana_s"], m["latencia_cliente_p95_s"]]
             agg.append(vals)
             out.append(f"| {seed} | {'APROVADO' if ok else 'REPROVADO'} | " +
                        " | ".join(fmt(v) for v in vals) + f" | {fmt(conv)} |")

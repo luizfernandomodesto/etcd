@@ -8,6 +8,8 @@ Cluster Store**, nos 3 momentos, distinguindo queda do **líder** e de um **segu
 * Código do TP2 preservado: `README.md` continua valendo para o Cluster Sync (mutex, semáforo, verificação do TP2).
 * Resultados: [`evidencias/tp3/RESULTADOS.md`](evidencias/tp3/RESULTADOS.md) (tabelas) e
   [`evidencias/tp3/ANALISE.md`](evidencias/tp3/ANALISE.md) (interpretação, base para os slides).
+  Em resumo: **27/27 execuções aprovadas** (9 cenários × 3 sementes, 1350 pedidos). Todos foram aplicados uma vez,
+  sem efeitos repetidos e sem confirmadas perdidas, e as réplicas convergiram em todas as execuções.
 
 ## 1. Arquitetura
 
