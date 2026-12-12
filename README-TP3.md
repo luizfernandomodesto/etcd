@@ -350,3 +350,23 @@ scripts/show_store.py     estado das réplicas ao vivo
 docker-compose.tp3.yml    topologia versionada (5 nós × 5 clientes)
 evidencias/tp3/           summary/store_final/controller/observer de todas as repetições; logs completos da semente 1
 ```
+
+## 13. Referências
+
+Documentação da **versão instalada** (etcd v3.5), que fundamenta o comportamento descrito neste README:
+
+* [1] Ongaro e Ousterhout. *In Search of an Understandable Consensus Algorithm*, 2014. https://raft.github.io/raft.pdf
+  (eleição, regra de voto pelo log mais atualizado, completude do líder, commit por maioria).
+* [6] etcd. FAQ (citada no enunciado, v3.6). https://etcd.io/docs/v3.6/faq/. Equivalente da versão instalada:
+  https://etcd.io/docs/v3.5/faq/ (tamanho do cluster, quórum e tolerância a falhas, temporizadores).
+* etcd v3.5. *KV API guarantees* (atomicidade, durabilidade, linearizável × serializável).
+  https://etcd.io/docs/v3.5/learning/api_guarantees/
+* etcd v3.5. *etcd API* (Txn, Compare em `version`/`mod_revision`, `header.revision`/`raft_term`).
+  https://etcd.io/docs/v3.5/learning/api/
+* etcd v3.5. *Failure modes* (queda do líder, de seguidores e da maioria). https://etcd.io/docs/v3.5/op-guide/failures/
+* etcd v3.5. *Tuning* (`--heartbeat-interval`, `--election-timeout`, `--snapshot-count`).
+  https://etcd.io/docs/v3.5/tuning/
+* etcd v3.5. *Configuration flags* (`--pre-vote`, `--unsafe-no-fsync`, `--initial-cluster`).
+  https://etcd.io/docs/v3.5/op-guide/configuration/
+* [9] Apache ZooKeeper. *Recipes and Solutions* (locks e a necessidade de fencing).
+  https://zookeeper.apache.org/doc/r3.9.2/recipes.html
